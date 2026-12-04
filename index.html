@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Обрежьте видео и сохраните его в GIF прямо в браузере.">
+  <title>Loopcut — Видео в GIF</title>
+  <link rel="icon" href="./assets/loopcut.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16m9-16v16M3 9h4.5M3 15h4.5m9-6H21m-4.5 6H21"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8l-12 7.2a1 1 0 0 1-1.5-.9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 6h7m5 0h4M4 12h2m5 0h9M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M4 12V9a3 3 0 0 1 3-3h13M8 22l-4-4 4-4m12-2v3a3 3 0 0 1-3 3H4"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12M8 16 20 4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 1h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.4 1-1.8 1.4-1.8 2.9m0 3h.01"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.07c-3.08.67-3.73-1.31-3.73-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.61 1.21 3.24.93.1-.72.39-1.21.71-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14A10.6 10.6 0 0 1 12 6.26c.94 0 1.89.13 2.77.37 2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.59 5.19-5.06 5.47.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+  </svg>
+  <header class="topbar"><div class="shell topbar-inner">
+    <div class="brand"><img src="./assets/loopcut.svg" alt="" width="32" height="32"><span>Loopcut</span></div>
+    <span class="brand-sub">GIF Studio</span>
+    <nav aria-label="Справка и исходный код">
+      <button id="help" class="nav-link" aria-label="Как пользоваться"><svg class="icon"><use href="#i-info"/></svg><span>Как пользоваться</span></button>
+      <a class="github" href="https://github.com/Frish07/Video-to-Gif" target="_blank" rel="noopener" aria-label="Исходный код на GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+    </nav>
+  </div></header>
+  <main class="shell">
+    <div class="intro"><div><h1>Видео <span class="title-arrow" aria-label="в">→</span> GIF</h1>
+      <p>Выберите фрагмент видео и превратите его в анимацию.</p></div>
+      <button id="upload" class="upload"><svg class="icon"><use href="#i-upload"/></svg>Загрузить видео</button>
+      <input id="file" type="file" accept="video/*,.mov,.m4v,.mkv" hidden>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div class="workspace">
+      <div class="editor">
+        <section class="card preview-card" aria-label="Предпросмотр видео">
+          <div class="file-head"><span class="file-icon"><svg class="icon"><use href="#i-film"/></svg></span>
+            <div class="file-text"><h2 id="filename">alpine-dawn.mp4</h2><p id="filemeta" class="mono">MP4 · 1280 × 720 · 00:08</p></div>
+            <span id="demo-tag" class="demo-tag">Демо</span>
+          </div>
+          <div id="stage" class="stage">
+            <video id="video" preload="auto" playsinline muted poster="./assets/alpine-dawn.jpg"></video>
+            <div class="transport"><button id="play" class="player-btn" aria-label="Воспроизвести" title="Воспроизвести (пробел)"><svg class="icon"><use id="play-icon" href="#i-play"/></svg></button>
+              <span class="time mono"><b id="position">00:00</b><span>/</span><span id="duration">00:08</span></span>
+              <input type="range" id="scrub" min="0" max="8" value="0" step="0.01" aria-label="Позиция видео">
+              <button id="expand" class="player-btn" aria-label="Полный экран" title="Полный экран"><svg class="icon"><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="card trim" aria-labelledby="trim-title">
+          <div class="section-row trim-head"><h2 id="trim-title"><svg class="icon accent"><use href="#i-scissors"/></svg>Обрезка</h2>
+            <div class="precision"><label>От <input id="start-value" type="number" step="0.01" min="0" value="0" aria-label="Начало в секундах"></label><label>до <input id="end-value" type="number" step="0.01" min="0" value="5" aria-label="Конец в секундах"></label><span>с</span></div>
+            <span class="length"><svg class="icon"><use href="#i-time"/></svg><span id="clip-duration">5,0 с</span></span>
+          </div>
+          <div id="strip" class="strip">
+            <div id="thumbs" class="thumbs" aria-hidden="true"></div>
+            <div id="selection" class="selection" aria-hidden="true"></div>
+            <button id="start-handle" class="handle start" role="slider" aria-label="Начало фрагмента" title="Начало фрагмента"></button>
+            <button id="end-handle" class="handle end" role="slider" aria-label="Конец фрагмента" title="Конец фрагмента"></button>
+          </div>
+          <div id="ticks" class="ticks mono" aria-hidden="true"></div>
+        </section>
+      </div>
+      <section class="card settings" aria-labelledby="settings-title">
+        <div class="section-row settings-head"><h2 id="settings-title"><svg class="icon accent"><use href="#i-tune"/></svg>Настройки GIF</h2>
+          <button id="reset" class="icon-btn" title="Сбросить настройки" aria-label="Сбросить настройки"><svg class="icon"><use href="#i-reset"/></svg></button>
+        </div>
+        <fieldset id="options"><div class="field"><label for="width">Максимальная ширина</label>
+          <div class="select-wrap"><svg class="icon"><use href="#i-monitor"/></svg><select id="width"><option value="320">320 px</option><option value="480">480 px</option><option value="640" selected>640 px</option><option value="960">960 px</option></select><svg class="icon caret"><use href="#i-down"/></svg></div></div>
+          <div class="field"><span id="fps-label" class="field-label">Частота кадров</span>
+            <div class="segments" role="group" aria-labelledby="fps-label">
+              <label><input type="radio" name="fps" value="10"><span>10 FPS</span></label><label><input type="radio" name="fps" value="15" checked><span>15 FPS</span></label><label><input type="radio" name="fps" value="24"><span>24 FPS</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="colors">Палитра</label><div class="select-wrap"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+            <select id="colors"><option value="64">64 цвета</option><option value="128">128 цветов</option><option value="256" selected>256 цветов</option></select><svg class="icon caret"><use href="#i-down"/></svg></div></div>
+          <label class="loop-row" for="loop"><svg class="icon"><use href="#i-repeat"/></svg>Зациклить GIF<input id="loop" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+        </fieldset>
+        <div class="export-area"><div class="export-info"><div class="gif-stamp" aria-hidden="true">GIF</div><div><span>Параметры экспорта</span><p id="output-meta" class="mono">640 × 360 · 75 кадров</p></div></div>
+          <button id="convert" class="primary" disabled>Создать GIF<svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+    <footer><span class="local"><i></i>Локальная обработка</span><span class="privacy"><svg class="icon"><use href="#i-lock"/></svg>Видео остаётся на вашем устройстве</span></footer>
+  </main>
+  <div id="drop" class="drop" hidden><div><svg class="icon"><use href="#i-upload"/></svg>Отпустите видео, чтобы открыть</div></div>
+  <dialog id="help-dialog"><div class="dialog-head"><h2>Как пользоваться</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <ol><li>Загрузите видео или перетащите его в окно. Можно попробовать конвертер и на деморолике.</li><li>Потяните края выделения на киноленте. Для точного выбора используйте клавиши ← и → на выделенной ручке.</li><li>Выберите настройки, нажмите «Создать GIF» и скачайте анимацию.</li></ol>
+    <p class="muted">Форматы видео зависят от кодеков вашего браузера. Пробел запускает и останавливает предпросмотр.</p>
+  </dialog>
+  <dialog id="export-dialog"><div class="dialog-head"><h2 id="export-title">Создание GIF</h2><button id="dismiss-export" class="icon-btn" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="progress-view"><p id="progress-label" role="status">Подготовка видео…</p><progress id="progress" max="1" value="0" aria-label="Ход конвертации"></progress><button id="cancel" class="secondary">Отменить</button></div>
+    <div id="result-view" hidden><img id="result" alt="Предпросмотр готового GIF"><p id="result-meta" class="mono"></p><a id="download" class="primary"><svg class="icon"><use href="#i-save"/></svg>Скачать GIF</a></div>
+  </dialog>
+  <script>
+    if (location.protocol === 'file:') {
+      const message = document.getElementById('notice');
+      message.textContent = 'Для запуска откройте терминал в папке проекта, выполните python -m http.server 8000 --bind 127.0.0.1 и перейдите на http://localhost:8000.';
+      message.hidden = false;
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
