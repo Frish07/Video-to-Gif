@@ -1,0 +1,33 @@
+name: Windows desktop portability
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        id: tools
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build portable executable
+        shell: pwsh
+        run: ./desktop/build.ps1 -Compiler '${{ steps.tools.outputs.msys2-location }}/ucrt64/bin/g++.exe'
+      - name: Check PE imports
+        shell: msys2 {0}
+        run: |
+          set -eu
+          imports=$(objdump -p desktop/build/Loopcut.exe | awk '/DLL Name:/ {print tolower($3)}' | tr -d '\r')
+          test -n "$imports"
+          for dll in $imports; do
+            case "$dll" in
+              api-ms-win-crt-*.dll|comctl32.dll|comdlg32.dll|dwmapi.dll|gdi32.dll|kernel32.dll|mfplat.dll|mfreadwrite.dll|ole32.dll|shell32.dll|shlwapi.dll|user32.dll|ucrtbase.dll) echo "$dll" ;;
+              *) echo "::error::Unexpected DLL dependency: $dll"; exit 1 ;;
+            esac
+          done
+      - name: Play bundled video with only the EXE and Windows PATH
+        shell: pwsh
+        run: ./desktop/check-portable.ps1
